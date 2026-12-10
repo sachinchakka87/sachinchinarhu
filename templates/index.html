@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INSTA BOT - Group Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- HEADER -->
+    <header class="header">
+        <h1>◎ INSTA BOT</h1>
+        <p>INSTAGRAM GROUP DASHBOARD</p>
+        <div class="header-dots">● ● ● ●</div>
+    </header>
+
+
+    <!-- 01 INSTAGRAM LOGIN -->
+    <section class="section">
+
+        <h2><span>01</span> INSTAGRAM LOGIN</h2>
+
+        <div class="panel">
+
+            <label for="sessionId">SESSION ID</label>
+
+            <input
+                type="password"
+                id="sessionId"
+                placeholder="Enter Instagram Session ID"
+                autocomplete="off"
+            >
+
+            <small>Never share your session token.</small>
+
+            <div class="button-row">
+
+                <button class="btn success" id="loginBtn">
+                    ➜ LOGIN
+                </button>
+
+                <button class="btn danger" id="logoutBtn">
+                    LOGOUT
+                </button>
+
+            </div>
+
+            <p id="loginStatus" class="status-text">
+                Not connected.
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- 02 GROUP CONFIGURATION -->
+    <section class="section">
+
+        <h2><span>02</span> GROUP CONFIGURATION</h2>
+
+        <div class="panel">
+
+            <div class="info-box">
+                <strong>Group Name Monitor</strong>
+                <p>
+                    Monitor the selected group's name and compare
+                    it with your configured locked name.
+                </p>
+            </div>
+
+            <label for="threadId">GROUP THREAD ID</label>
+
+            <input
+                type="text"
+                id="threadId"
+                placeholder="Enter Group Thread ID"
+            >
+
+            <label for="lockedName">LOCKED GROUP NAME</label>
+
+            <input
+                type="text"
+                id="lockedName"
+                placeholder="Enter Locked Group Name"
+            >
+
+            <label for="interval">NAME CHECK INTERVAL (SECONDS)</label>
+
+            <input
+                type="number"
+                id="interval"
+                min="1"
+                max="300"
+                value="15"
+            >
+
+            <label>CURRENT GROUP NAME</label>
+
+            <div class="display-box" id="currentName">
+                —
+            </div>
+
+            <button
+                class="btn success full-width"
+                id="saveConfigBtn"
+            >
+                SAVE GROUP SETTINGS
+            </button>
+
+        </div>
+    </section>
+
+
+    <!-- 03 MESSAGE PLANNER -->
+    <section class="section">
+
+        <h2><span>03</span> MESSAGE PLANNER</h2>
+
+        <div class="panel">
+
+            <div class="info-box">
+                <strong>Message Planner</strong>
+                <p>
+                    Prepare messages for your selected group.
+                    Preview, save and copy messages before sending.
+                </p>
+            </div>
+
+            <label for="messages">MESSAGES (ONE PER LINE)</label>
+
+            <textarea
+                id="messages"
+                rows="7"
+                placeholder="Hello everyone!&#10;How are you all?&#10;Good morning!&#10;Have a great day!"
+            ></textarea>
+
+            <label for="messageType">MESSAGE TYPE</label>
+
+            <select id="messageType">
+                <option value="random">Random</option>
+                <option value="sequential">Sequential</option>
+            </select>
+
+            <div class="two-column">
+
+                <div>
+                    <label for="minDelay">
+                        MINIMUM DELAY (SECONDS)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="minDelay"
+                        min="1"
+                        max="3600"
+                        value="6"
+                    >
+                </div>
+
+                <div>
+                    <label for="maxDelay">
+                        MAXIMUM DELAY (SECONDS)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="maxDelay"
+                        min="1"
+                        max="3600"
+                        value="7"
+                    >
+                </div>
+
+            </div>
+
+            <div class="preview-heading">
+                <label>MESSAGE PREVIEW</label>
+                <small>Updates as you type</small>
+            </div>
+
+            <div class="preview-box" id="messagePreview">
+                Enter messages to preview.
+            </div>
+
+            <div class="button-row planner-buttons">
+
+                <button class="btn success" id="previewBtn">
+                    PREVIEW
+                </button>
+
+                <button class="btn secondary" id="copyBtn">
+                    COPY MESSAGES
+                </button>
+
+                <button class="btn secondary" id="savePlannerBtn">
+                    SAVE SETTINGS
+                </button>
+
+            </div>
+
+            <p id="plannerStatus" class="status-text"></p>
+
+        </div>
+    </section>
+
+
+    <!-- 04 MESSAGE SENDER -->
+    <section class="section">
+
+        <h2><span>04</span> MESSAGE SENDER</h2>
+
+        <div class="panel">
+
+            <div class="info-box">
+                <strong>Confirmed Batch Sending</strong>
+
+                <p>
+                    Review your messages before sending them
+                    to the configured Instagram group.
+                </p>
+
+                <p>
+                    Each batch requires your confirmation and
+                    can contain a maximum of five messages.
+                </p>
+            </div>
+
+            <label>MESSAGES IN THIS BATCH</label>
+
+            <div
+                class="preview-box"
+                id="sendBatchPreview"
+            >
+                Save your planner messages to prepare a batch.
+            </div>
+
+            <p id="senderStatus" class="status-text">
+                Sender idle.
+            </p>
+
+            <div class="button-row">
+
+                <button class="btn success" id="sendBatchBtn">
+                    ▶ SEND BATCH
+                </button>
+
+                <button class="btn danger" id="stopSenderBtn">
+                    ■ STOP SENDER
+                </button>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- 05 STATUS -->
+    <section class="section">
+
+        <h2><span>05</span> STATUS</h2>
+
+        <div class="status-grid">
+
+            <div class="status-card">
+                <strong id="monitorStatus">OFF</strong>
+                <small>Monitor Status</small>
+            </div>
+
+            <div class="status-card">
+                <strong id="accountStatus">Not connected</strong>
+                <small>Instagram Account</small>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- 06 LIVE LOGS -->
+    <section class="section">
+
+        <h2><span>06</span> LIVE LOGS</h2>
+
+        <div class="panel log-panel">
+
+            <div id="liveLogs" class="logs">
+                <p>Waiting for activity...</p>
+            </div>
+
+            <button
+                class="btn secondary full-width"
+                id="clearLogsBtn"
+            >
+                CLEAR DISPLAYED LOGS
+            </button>
+
+        </div>
+    </section>
+
+
+    <!-- 07 CONTROLS -->
+    <section class="section">
+
+        <h2><span>07</span> CONTROLS</h2>
+
+        <div class="panel">
+
+            <strong>GROUP MONITOR</strong>
+
+            <p class="description">
+                Start or stop group-name monitoring.
+                Message sending has separate controls above.
+            </p>
+
+            <div class="button-row">
+
+                <button class="btn success" id="startBtn">
+                    ▶ START MONITOR
+                </button>
+
+                <button class="btn danger" id="stopBtn">
+                    ■ STOP MONITOR
+                </button>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+        INSTA BOT • GROUP DASHBOARD
+    </footer>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+
+</body>
+</html>
